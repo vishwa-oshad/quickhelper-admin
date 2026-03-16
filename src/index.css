@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ─── Brand Color Palette ─────────────────────────────────────────
+   Primary Dark Blue : #174781
+   Secondary Blue    : #3387D1
+   Accent Orange     : #EB802B
+   Accent Orange Alt : #EF8E3A
+   Background White  : #FEFEFE
+──────────────────────────────────────────────────────────────── */
+
+:root {
+  --primary:       #174781;
+  --primary-dark:  #0f3360;
+  --primary-light: #3387D1;
+  --accent:        #EB802B;
+  --accent-hover:  #EF8E3A;
+  --accent-bg:     rgba(235, 128, 43, 0.10);
+  --accent-border: rgba(235, 128, 43, 0.30);
+
+  --bg:            #FEFEFE;
+  --surface:       #ffffff;
+  --surface-2:     #eef3fb;
+  --border:        #dde5f0;
+  --border-strong: #b4c4d8;
+
+  --text:          #1a2840;
+  --text-muted:    #4d6178;
+  --text-dim:      #8fa3ba;
+
+  --shadow-xs:  0 1px 3px rgba(23, 71, 129, 0.06);
+  --shadow-sm:  0 2px 8px rgba(23, 71, 129, 0.09), 0 1px 3px rgba(23, 71, 129, 0.04);
+  --shadow:     0 4px 20px rgba(23, 71, 129, 0.12), 0 2px 6px rgba(23, 71, 129, 0.06);
+
+  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'DM Mono', ui-monospace, Consolas, monospace;
+
+  font: 15px/1.6 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  border: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* ─── App Shell ──────────────────────────────────────────────── */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+/* ─── Topbar ─────────────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  padding: 0 32px;
+  background: var(--primary);
+  box-shadow: 0 2px 16px rgba(23, 71, 129, 0.30);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.brand {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(235, 128, 43, 0.6);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  padding: 7px 16px;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.nav-links a.active {
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ─── Page Wrap ──────────────────────────────────────────────── */
+.page-wrap {
+  flex: 1;
+  background: var(--bg);
+}
+
+/* ─── Status Screen ──────────────────────────────────────────── */
+.status-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  font-size: 15px;
+  color: var(--text-muted);
+  background: var(--bg);
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0 16px;
+    height: 54px;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .nav-links a {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+}
