@@ -225,9 +225,17 @@ const Login = () => {
 
       <div className="login-page">
         <div className="login-card">
-          <div className="login-brand">
+         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
+            <img 
+              src="./src/assets/hero.png" 
+              alt="Quick Helper Logo" 
+              style={{ width: '200px', height: '80px', borderRadius: '1px' }}
+            />
+          </div>
+           <div className="login-brand">
             <div className="login-brand-dot" />
-            <span className="login-brand-name">Quick Helper Admin</span>
+
+            <span className="login-brand-name">Admin</span>
           </div>
 
           <h1 className="login-title">Welcome back</h1>

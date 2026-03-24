@@ -1,10 +1,16 @@
 import { useEffect, useState, type JSX } from "react";
-import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
-import { onAuthStateChanged, type User } from "firebase/auth";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { auth } from "./firebase/firebaseConfig";
+import Sidebar from "./components/Sidebar";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import Users from "./pages/Users";
 import Providers from "./pages/Providers";
+import WorkerApprovals from "./pages/WorkerApprovals";
+import Bookings from "./pages/Bookings";
+import AnalyticsReports from "./pages/AnalyticsReports";
+import CommissionSettings from "./pages/CommissionSettings";
 
 type ProtectedRouteProps = {
   user: User | null;
@@ -20,19 +26,26 @@ function ProtectedRoute({ user, children }: ProtectedRouteProps) {
 }
 
 function AppLayout() {
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+    } catch (error) {
+      console.error("Failed to logout:", error);
+    }
+  };
+
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <div className="brand">Quick Helper Admin</div>
-        <nav className="nav-links">
-          <Link to="/dashboard">Dashboard</Link>
-          <Link to="/providers">Providers</Link>
-        </nav>
-      </header>
+      <Sidebar onLogout={handleLogout} />
       <main className="page-wrap">
         <Routes>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/users" element={<Users />} />
           <Route path="/providers" element={<Providers />} />
+          <Route path="/worker-approvals" element={<WorkerApprovals />} />
+          <Route path="/bookings" element={<Bookings />} />
+          <Route path="/analytics" element={<AnalyticsReports />} />
+          <Route path="/commission" element={<CommissionSettings />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </main>
