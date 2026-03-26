@@ -14,7 +14,10 @@ const navItems = [
 	{ to: "/commission", label: "Commission Settings" },
 ];
 
-const serviceManagementItems = [{ to: "/service-categories", label: "Categories" }];
+const serviceManagementItems = [
+	{ to: "/service-categories", label: "Categories" },
+	{ to: "/service-management", label: "Services" },
+];
 
 export default function Sidebar({ onLogout }: SidebarProps) {
 	return (

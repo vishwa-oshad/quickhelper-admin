@@ -443,6 +443,11 @@ p {
   border-color: var(--primary);
 }
 
+textarea.admin-input {
+  font-family: inherit;
+  resize: vertical;
+}
+
 .status-select {
   min-width: 132px;
   padding: 8px 10px;
