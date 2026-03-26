@@ -132,6 +132,16 @@ p {
   gap: 8px;
 }
 
+.sidebar-group-label {
+  margin-top: 10px;
+  padding: 6px 12px 2px;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.58);
+  font-family: "JetBrains Mono", monospace;
+}
+
 .sidebar-link {
   display: block;
   border-radius: 10px;
@@ -151,6 +161,10 @@ p {
 .sidebar-link-active {
   background: rgba(240, 138, 36, 0.24);
   color: #ffffff;
+}
+
+.sidebar-link-sub {
+  margin-left: 12px;
 }
 
 .sidebar-logout {
@@ -328,6 +342,13 @@ p {
   font-size: 0.9rem;
 }
 
+.text-truncate {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .admin-table tr:last-child td {
   border-bottom: 0;
 }
@@ -430,6 +451,38 @@ p {
 
 .form-card {
   max-width: 620px;
+}
+
+.category-main-card {
+  min-height: 100%;
+}
+
+.category-main-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink-700);
+  font-size: 0.9rem;
+}
+
+.category-main-details strong {
+  color: var(--ink-900);
+}
+
+.category-preview {
+  margin-top: 4px;
+  width: 100%;
+  max-height: 210px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.category-preview-empty {
+  display: grid;
+  place-items: center;
+  color: var(--ink-500);
 }
 
 .form-field {

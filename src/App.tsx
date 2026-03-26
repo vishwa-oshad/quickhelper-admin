@@ -11,6 +11,7 @@ import WorkerApprovals from "./pages/WorkerApprovals";
 import Bookings from "./pages/Bookings";
 import AnalyticsReports from "./pages/AnalyticsReports";
 import CommissionSettings from "./pages/CommissionSettings";
+import ServiceCategories from "./pages/ServiceCategories";
 
 type ProtectedRouteProps = {
   user: User | null;
@@ -46,6 +47,7 @@ function AppLayout() {
           <Route path="/bookings" element={<Bookings />} />
           <Route path="/analytics" element={<AnalyticsReports />} />
           <Route path="/commission" element={<CommissionSettings />} />
+          <Route path="/service-categories" element={<ServiceCategories />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </main>

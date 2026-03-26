@@ -14,6 +14,8 @@ const navItems = [
 	{ to: "/commission", label: "Commission Settings" },
 ];
 
+const serviceManagementItems = [{ to: "/service-categories", label: "Categories" }];
+
 export default function Sidebar({ onLogout }: SidebarProps) {
 	return (
 		<aside className="sidebar">
@@ -32,6 +34,19 @@ export default function Sidebar({ onLogout }: SidebarProps) {
 						to={item.to}
 						className={({ isActive }) =>
 							`sidebar-link ${isActive ? "sidebar-link-active" : ""}`
+						}
+					>
+						{item.label}
+					</NavLink>
+				))}
+
+				<div className="sidebar-group-label">Service Management</div>
+				{serviceManagementItems.map((item) => (
+					<NavLink
+						key={item.to}
+						to={item.to}
+						className={({ isActive }) =>
+							`sidebar-link sidebar-link-sub ${isActive ? "sidebar-link-active" : ""}`
 						}
 					>
 						{item.label}
